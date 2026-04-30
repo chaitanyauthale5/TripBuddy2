@@ -128,11 +128,11 @@ router.post('/:id/invite', verifyToken, async (req: AuthRequest, res: Response) 
     if (!trip) return res.status(404).json({ message: 'Trip not found' });
 
     // Use real SMTP credentials from .env
+    const smtpPort = Number(process.env.SMTP_PORT) || 587;
     const transporter = nodemailer.createTransport({
-      service: process.env.SMTP_SERVICE || 'gmail',
       host: process.env.SMTP_HOST || "smtp.gmail.com",
-      port: Number(process.env.SMTP_PORT) || 587,
-      secure: false,
+      port: smtpPort,
+      secure: smtpPort === 465,
       auth: {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,

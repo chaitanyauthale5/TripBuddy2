@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { onIdTokenChanged } from "firebase/auth";
+import { auth } from "@/lib/firebase";
 import type { ChecklistItem, Expense, RouteStop, SharedChecklistItem, Trip, TripStatus, User } from "./types";
 
 const LS_KEY = "tripkash:v2";
@@ -167,6 +169,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     save(db);
   }, [db]);
+
+  useEffect(() => {
+    // Automatically update token in localStorage when Firebase refreshes it
+    const unsubscribe = onIdTokenChanged(auth, async (user) => {
+      if (user) {
+        const token = await user.getIdToken();
+        localStorage.setItem("tripbuddy_token", token);
+      } else {
+        localStorage.removeItem("tripbuddy_token");
+      }
+    });
+    return () => unsubscribe();
+  }, []);
 
   useEffect(() => {
     const fetchBackendData = async () => {
