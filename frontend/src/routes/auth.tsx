@@ -47,7 +47,7 @@ function AuthPage() {
       const token = await userCredential.user.getIdToken();
       
       // Sync with backend
-      const res = await fetch("http://127.0.0.1:5000/api/users/sync", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/sync`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -81,7 +81,7 @@ function AuthPage() {
       const userCredential = await signInWithPopup(auth, provider);
       const token = await userCredential.user.getIdToken();
       
-      const res = await fetch("http://127.0.0.1:5000/api/users/sync", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/users/sync`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
