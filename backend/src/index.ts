@@ -66,7 +66,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/trips', tripRoutes);
 app.use('/api/trips/:tripId/expenses', expenseRoutes);
 app.use('/api/trips/:tripId/checklists', checklistRoutes);
-
+//jnj
 // Basic route to test server
 app.get('/api/health', (req: Request, res: Response) => {
   res.json({ status: 'ok', message: 'Backend is running correctly.' });
