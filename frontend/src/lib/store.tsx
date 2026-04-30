@@ -170,14 +170,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     save(db);
   }, [db]);
 
+  const [firebaseToken, setFirebaseToken] = useState<string | null>(null);
+
   useEffect(() => {
     // Automatically update token in localStorage when Firebase refreshes it
     const unsubscribe = onIdTokenChanged(auth, async (user) => {
       if (user) {
         const token = await user.getIdToken();
         localStorage.setItem("tripbuddy_token", token);
+        setFirebaseToken(token);
       } else {
         localStorage.removeItem("tripbuddy_token");
+        setFirebaseToken(null);
       }
     });
     return () => unsubscribe();
@@ -239,7 +243,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           setDb(prev => ({ ...prev, trips: mappedTrips, expenses: allExpenses }));
         } else if (res.status === 401) {
           localStorage.removeItem("tripbuddy_token");
-          window.location.href = "/auth";
         }
       } catch (e) {
         console.error("Failed to fetch from backend", e);
@@ -247,7 +250,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     };
     
     fetchBackendData();
-  }, [db.user?.id]);
+  }, [db.user?.id, firebaseToken]);
 
   const value = useMemo<Ctx>(() => ({
     db,
