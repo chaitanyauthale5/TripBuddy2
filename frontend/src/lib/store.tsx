@@ -216,7 +216,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
                 description: e.description,
                 category: e.category,
                 paidBy: e.paidBy?._id || e.paidBy,
-                splitBetween: e.splitBetween,
+                splitBetween: Array.isArray(e.splitBetween) ? e.splitBetween.map((s: any) => s.userId?._id || s.userId || s) : [],
                 createdAt: e.createdAt,
               })));
             }

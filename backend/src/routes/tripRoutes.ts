@@ -139,12 +139,14 @@ router.post('/:id/invite', verifyToken, async (req: AuthRequest, res: Response) 
       },
     });
 
+    const frontendUrl = process.env.FRONTEND_URL || "https://trip-buddy-cp.vercel.app";
+
     const info = await transporter.sendMail({
-      from: '"GTripBuddy" <noreply@gtripbuddy.com>',
+      from: `"GTripBuddy" <${process.env.SMTP_USER}>`,
       to: email,
       subject: `You're invited to join ${trip.name} on GTripBuddy!`,
       text: `Join the trip using the code: ${trip.inviteCode}`,
-      html: `<b>You have been invited to join the trip <i>${trip.name}</i>!</b><br/>Your invite code is: <b>${trip.inviteCode}</b><br/><a href="http://localhost:5173/join?code=${trip.inviteCode}">Login and join here</a>`,
+      html: `<b>You have been invited to join the trip <i>${trip.name}</i>!</b><br/>Your invite code is: <b>${trip.inviteCode}</b><br/><a href="${frontendUrl}/join?code=${trip.inviteCode}">Login and join here</a>`,
     });
 
     console.log("Message sent: %s", info.messageId);

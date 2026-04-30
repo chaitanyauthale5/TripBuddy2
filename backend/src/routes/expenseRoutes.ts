@@ -22,11 +22,13 @@ router.post('/', verifyToken, async (req: AuthRequest, res: Response) => {
 
     const newExpense = new Expense({
       tripId,
-      paidBy: req.dbUser._id,
+      paidBy: req.body.paidBy || req.dbUser._id,
       amount,
       description,
       category,
-      splitBetween
+      splitBetween: Array.isArray(splitBetween) 
+        ? splitBetween.map((uid: string) => ({ userId: uid, amountOwed: amount / splitBetween.length }))
+        : []
     });
 
     await newExpense.save();
